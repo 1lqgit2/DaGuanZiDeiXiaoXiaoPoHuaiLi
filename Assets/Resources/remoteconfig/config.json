@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "defaults": {
+    "inter_enabled": "true",
+    "bundles_enabled": "false",
+    "inter_frequency": "120",
+    "inter_on_every_try": "false",
+    "rewarded_more_lives_enabled": "true",
+    "level_collection": "prod-14",
+    "bidfloor_enabled": "false"
+  },
+  "overrides": [
+    {
+      "countries": ["all"],
+      "segments": ["IAPUser"],
+      "values": {
+        "bundles_enabled": "true",
+        "inter_enabled": "false",
+        "rewarded_more_lives_enabled": "false"
+      }
+    }
+  ],
+  "experiments": [
+    {
+      "name": "ab_bidfloor",
+      "controlledKeys": [
+        "bidfloor_enabled"
+      ],
+      "participationPercentage": 0.0,
+      "variants": [
+        {
+          "variantId": 0,
+          "ratio": 0.5,
+          "values": {
+            "bidfloor_enabled": "false"
+          }
+        },
+        {
+          "variantId": 1,
+          "ratio": 0.5,
+          "values": {
+            "bidfloor_enabled": "true"
+          }
+        }
+      ],
+      "conditions": [
+        { "type": "never" }
+      ]
+    }
+  ]
+}
